@@ -32,7 +32,7 @@ const HorizontalCards = ({ data }) => {
                   item.original__title}
               </h1>
               <p className="text-[10px] lg:text-base">
-                {item.overview.slice(0, 50)}...
+                {item?.overview?.slice(0, 50)}...
                 <span className="text-zinc-600 text-xs">More</span>
               </p>
             </div>

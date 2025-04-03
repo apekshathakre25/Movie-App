@@ -18,7 +18,7 @@ const Header = ({ data }) => {
         {data.name || data.title || data.original_name || data.original_title}
       </h1>
       <p className="w-full lg:w-[80%] mt-3 text-white mb-3">
-        {data.overview.slice(0, 200)}...
+        {data?.overview?.slice(0, 200)}...
         <Link
           to={`/${data.media_type}/details/${data.id}`}
           className="text-blue-400"
@@ -27,9 +27,9 @@ const Header = ({ data }) => {
         </Link>
       </p>
       <p className="text-white flex gap-3">
-        <i class="text-yellow-500 ri-megaphone-fill"></i>{" "}
+        <i className="text-yellow-500 ri-megaphone-fill"></i>{" "}
         {data.release_date || "No Information"}
-        <i class="text-yellow-500 ri-album-fill"></i>{" "}
+        <i className="text-yellow-500 ri-album-fill"></i>{" "}
         {data.media_type.toUpperCase()}
       </p>
       <Link

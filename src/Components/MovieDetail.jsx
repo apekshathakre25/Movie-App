@@ -64,7 +64,7 @@ const MovieDetail = () => {
         />
 
         <div className="content ml-[5%] text-white">
-          <h1 className="text-2xl font-bold lg:font-semibold lg:w-screen lg:text-5xl font-black">
+          <h1 className="text-2xl font-bold lg:font-semibold lg:w-screen lg:text-5xl text-black">
             {info.details.name ||
               info.details.title ||
               info.details.original_name ||
@@ -101,7 +101,7 @@ const MovieDetail = () => {
             className="py-2 px-2 lg:py-5 lg:px-5 bg-[#6565CD] rounded-full lg:rounded-lg"
             to={`${pathname}/trailer`}
           >
-            <i class="text-xl mr-2 lg:mr-3 ri-play-fill"></i>Play Trailer
+            <i className="text-xl mr-2 lg:mr-3 ri-play-fill"></i>Play Trailer
           </Link>
         </div>
       </div>

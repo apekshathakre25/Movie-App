@@ -111,7 +111,7 @@ const TvDetail = () => {
             className="py-2 px-2 lg:py-5 lg:px-5 bg-[#6565CD] rounded-full lg:rounded-lg"
             to={`${pathname}/trailer`}
           >
-            <i class="text-xl mr-2 lg:mr-3 ri-play-fill"></i>Play Trailer
+            <i className="text-xl mr-2 lg:mr-3 ri-play-fill"></i>Play Trailer
           </Link>
         </div>
       </div>

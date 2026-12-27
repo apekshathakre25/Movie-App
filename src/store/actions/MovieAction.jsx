@@ -1,30 +1,32 @@
 export { removeMovie } from "../reducers/MovieSlice";
 import axios from "../../Utils/Axios";
-import { loadMovie } from "../reducers/MovieSlice";
+import { loadMovie, failMovie } from "../reducers/MovieSlice";
 
-export const asyncLoadMovie = (id) => async (dispatch, getState) => {
+export const asyncLoadMovie = (id) => async (dispatch) => {
   try {
-    const detail = await axios.get(`/movie/${id}`);
-    const externalid = await axios.get(`/movie/${id}/external_ids`);
-    const recommendations = await axios.get(`/movie/${id}/recommendations`);
-    const similar = await axios.get(`/movie/${id}/similar`);
-    const translations = await axios.get(`/movie/${id}/translations`);
-    const videos = await axios.get(`/movie/${id}/videos`);
-    const watchprovider = await axios.get(`/movie/${id}/watch/providers`);
+    // One request for the details plus everything else the page shows.
+    const { data } = await axios.get(`/movie/${id}`, {
+      params: {
+        append_to_response:
+          "external_ids,recommendations,similar,translations,videos,watch/providers,credits,reviews",
+      },
+    });
 
     let the_Data = {
-      details: detail.data,
-      externalid: externalid.data,
-      recommendations: recommendations.data.results,
-      similar: similar.data.results,
-      translations: translations.data.translations.map((t) => t.english_name),
-      videos: videos.data.results.find((movie) => movie.type === "Trailer"),
-      watchprovider: watchprovider.data.results.IN,
+      details: data,
+      cast: data.credits.cast,
+      reviews: data.reviews.results,
+      externalid: data.external_ids,
+      recommendations: data.recommendations.results,
+      similar: data.similar.results,
+      translations: data.translations.translations.map((t) => t.english_name),
+      videos: data.videos.results.find((video) => video.type === "Trailer"),
+      watchproviders: data["watch/providers"].results,
     };
 
     dispatch(loadMovie(the_Data));
-    console.log(the_Data);
   } catch (error) {
-    console.log(error);
+    console.error(error);
+    dispatch(failMovie("Could not load these details. Please try again."));
   }
 };

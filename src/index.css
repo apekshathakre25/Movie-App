@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  background: #1f1e24;
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;

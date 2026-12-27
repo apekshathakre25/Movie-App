@@ -1,9 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import InfiniteScroll from "react-infinite-scroll-component";
-import Loading from "../Components/Loading";
 import TopNav from "./TopNav";
 import Card from "./Card";
 import ErrorMessage from "./ErrorMessage";
+import { CardSkeletons } from "./Skeletons";
 
 // Shared layout for the list pages. The header stays on screen while the list
 // loads, so the filters keep their selection. Pass one or two dropdowns as
@@ -46,13 +46,13 @@ const ListPage = ({
           dataLength={items.length}
           next={loadMore}
           hasMore={hasMore && !error}
-          loader={<Loading />}
+          loader={<CardSkeletons />}
         >
           <Card data={items} title={mediaType} />
         </InfiniteScroll>
       )}
       {error && <ErrorMessage message={error} onRetry={loadMore} />}
-      {items.length === 0 && !error && hasMore && <Loading />}
+      {items.length === 0 && !error && hasMore && <CardSkeletons count={20} />}
       {items.length === 0 && !error && !hasMore && (
         <p className="py-20 px-5 text-center text-xl text-zinc-400">
           {emptyMessage}

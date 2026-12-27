@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import HorizontalCards from "../partials/HorizontalCards";
 import { imageUrl } from "../Utils/imageUrl";
 import ErrorMessage from "../partials/ErrorMessage";
-import Loading from "./Loading";
+import { DetailSkeleton } from "../partials/Skeletons";
 import DropDown from "../partials/DropDown";
 import LongText from "../partials/LongText";
 
@@ -154,7 +154,7 @@ const PersonDetail = () => {
       }}
     />
   ) : (
-    <Loading />
+    <DetailSkeleton />
   );
 };
 export default PersonDetail;

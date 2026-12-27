@@ -12,7 +12,7 @@ import { imageUrl } from "../Utils/imageUrl";
 import ErrorMessage from "../partials/ErrorMessage";
 import WatchlistButton from "../partials/WatchlistButton";
 import WhereToWatch from "../partials/WhereToWatch";
-import Loading from "./Loading";
+import { DetailSkeleton } from "../partials/Skeletons";
 
 const MovieDetail = () => {
   const { pathname } = useLocation();
@@ -149,7 +149,7 @@ const MovieDetail = () => {
       }}
     />
   ) : (
-    <Loading />
+    <DetailSkeleton />
   );
 };
 

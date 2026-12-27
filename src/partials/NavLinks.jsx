@@ -13,6 +13,12 @@ const NavLinks = () => {
           New Feeds
         </h1>
         <Link
+          to="/tonight"
+          className="hover:bg-[#6556CD] p-4 hover:text-white rounded-lg duration-300"
+        >
+          <i className="mr-2 ri-moon-fill"></i>Tonight
+        </Link>
+        <Link
           to="/trending"
           className="hover:bg-[#6556CD] p-4 hover:text-white rounded-lg duration-300"
         >
@@ -69,6 +75,12 @@ const NavLinks = () => {
           <i className="mr-2 ri-phone-fill"></i> Contact
         </Link>
       </nav>
+      <Link
+        to="/about"
+        className="block mt-5 px-4 text-sm text-zinc-500 hover:text-white"
+      >
+        Movie data from TMDB
+      </Link>
     </>
   );
 };

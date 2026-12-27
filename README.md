@@ -11,3 +11,8 @@ Currently, two official plugins are available:
 
 1. Copy `.env.example` to `.env` and add your TMDB API Read Access Token.
 2. Run `npm install`, then `npm run dev`.
+
+## Deploying to Vercel
+
+1. In the Vercel project, add an environment variable called `TMDB_TOKEN` with your TMDB API Read Access Token.
+2. Deploy. `api/tmdb.js` runs as a serverless function that keeps the token private, and `vercel.json` makes page links work after a refresh.

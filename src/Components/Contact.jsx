@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 
 const Contact = () => {
@@ -34,7 +33,7 @@ const Contact = () => {
           <p className="mt-5 font-semibold text-xl mb-2">Genral Support</p>
           <hr className="border-red-200" />
           <p className="mt-2">
-            If you're looking for some help using TMDB, the best place to get
+            If you&apos;re looking for some help using TMDB, the best place to get
             support is our forums.
           </p>
           <p className="mt-8 font-semibold text-xl mb-2">Contact Sales</p>

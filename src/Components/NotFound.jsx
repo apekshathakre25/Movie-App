@@ -1,4 +1,3 @@
-import React from "react";
 import noimage from "../assets/404.gif";
 
 const NotFound = () => {

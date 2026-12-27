@@ -28,6 +28,7 @@ select {
   background: #27272a;
   background-image: none;
   flex: 1;
+  min-width: 0;
   padding: 0 0.5em;
   color: #fff;
   cursor: pointer;
@@ -42,6 +43,7 @@ select {
 .select {
   display: flex;
   width: 20em;
+  max-width: 100%;
   height: 3em;
   line-height: 3;
   background: #27272a;

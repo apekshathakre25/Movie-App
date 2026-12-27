@@ -1,26 +1,28 @@
 export { removePeople } from "../reducers/PeopleSlice";
 import axios from "../../Utils/Axios";
-import { loadPeople } from "../reducers/PeopleSlice";
+import { loadPeople, failPeople } from "../reducers/PeopleSlice";
 
-export const asyncLoadPeople = (id) => async (dispatch, getState) => {
+export const asyncLoadPeople = (id) => async (dispatch) => {
   try {
-    const detail = await axios.get(`/person/${id}`);
-    const externalid = await axios.get(`/person/${id}/external_ids`);
-    const combinedCredits = await axios.get(`/person/${id}/combined_credits`);
-    const tvCredits = await axios.get(`/person/${id}/tv_credits`);
-    const movieCredits = await axios.get(`/person/${id}/movie_credits`);
+    // One request for the details plus everything else the page shows.
+    const { data } = await axios.get(`/person/${id}`, {
+      params: {
+        append_to_response:
+          "external_ids,combined_credits,tv_credits,movie_credits",
+      },
+    });
 
     let the_Data = {
-      details: detail.data,
-      externalid: externalid.data,
-      combinedCredits: combinedCredits.data,
-      tvCredits: tvCredits.data,
-      movieCredits: movieCredits.data,
+      details: data,
+      externalid: data.external_ids,
+      combinedCredits: data.combined_credits,
+      tvCredits: data.tv_credits,
+      movieCredits: data.movie_credits,
     };
 
     dispatch(loadPeople(the_Data));
-    console.log(the_Data);
   } catch (error) {
-    console.log(error);
+    console.error(error);
+    dispatch(failPeople("Could not load these details. Please try again."));
   }
 };

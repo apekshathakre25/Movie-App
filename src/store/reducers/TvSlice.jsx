@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   info: null,
+  error: null,
 };
 
 export const tvSlice = createSlice({
@@ -11,12 +12,16 @@ export const tvSlice = createSlice({
     loadTv: (state, action) => {
       state.info = action.payload;
     },
-    removeTv: (state, action) => {
+    removeTv: (state) => {
       state.info = null;
+      state.error = null;
+    },
+    failTv: (state, action) => {
+      state.error = action.payload;
     },
   },
 });
 
-export const { loadTv, removeTv } = tvSlice.actions;
+export const { loadTv, removeTv, failTv } = tvSlice.actions;
 
 export default tvSlice.reducer;

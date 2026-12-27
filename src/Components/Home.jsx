@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SideNav from "../partials/SideNav";
 import TopNav from "../partials/TopNav";
 import axios from "../Utils/Axios";
@@ -6,6 +6,7 @@ import Header from "../partials/Header";
 import HorizontalCards from "../partials/HorizontalCards";
 import DropDown from "../partials/DropDown";
 import Loading from "./Loading";
+import ErrorMessage from "../partials/ErrorMessage";
 
 const Home = () => {
   document.title = "MOVIE-APP | HOMEPAGE";
@@ -15,35 +16,26 @@ const Home = () => {
   const [category, setCategory] = useState("all");
   const [error, setError] = useState(null);
 
-  const getRandomWallpaper = async () => {
-    try {
-      const { data } = await axios.get(`/trending/all/day`);
-      const randomData =
-        data.results[Math.floor(Math.random() * data.results.length)];
-      setWallpaper(randomData);
-    } catch (error) {
-      console.log("Error fetching searches: ", error);
-      setError("Failed to load wallpaper. Please try again.");
-    }
-  };
-
-  const getTrending = async () => {
+  const loadHome = useCallback(async () => {
+    setError(null);
     try {
       const { data } = await axios.get(`/trending/${category}/day`);
-      console.log(data);
       setTrending(data.results);
+      // Keep the first banner picked, even when the filter changes.
+      setWallpaper(
+        (current) =>
+          current ||
+          data.results[Math.floor(Math.random() * data.results.length)]
+      );
     } catch (error) {
-      console.log("Error fetching searches: ", error);
+      console.error("Error fetching trending: ", error);
       setError("Failed to load trending data. Please try again.");
     }
-  };
-
-  useEffect(() => {
-    getTrending();
-    if (!wallpaper) getRandomWallpaper();
   }, [category]);
 
-  console.log(trending);
+  useEffect(() => {
+    loadHome();
+  }, [loadHome]);
 
   return wallpaper && trending ? (
     <>
@@ -58,17 +50,22 @@ const Home = () => {
           </h1>
           <DropDown
             title="Filter"
+            value={category}
             options={["tv", "movie", "all"]}
             func={(e) => setCategory(e)}
           />
         </div>
-        <HorizontalCards data={trending} />
+        {error ? (
+          <ErrorMessage message={error} onRetry={loadHome} />
+        ) : (
+          <HorizontalCards data={trending} />
+        )}
       </div>
     </>
+  ) : error ? (
+    <ErrorMessage message={error} onRetry={loadHome} />
   ) : (
-    <h1>
-      <Loading />
-    </h1>
+    <Loading />
   );
 };
 

@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import redpipes from "../assets/red-pipes.svg";
 import deadpool from "../assets/deadpool.png";
@@ -23,7 +22,7 @@ const About = () => {
           <p className="text-white text-[90px] mt-10 font-bold">Hii There,</p>
           <img src={deadpool} className="" />
           <p className="text-white text-[60px] mt-10 font-semibold">
-            Let's talk about MOVIE-APP
+            Let&apos;s talk about MOVIE-APP
           </p>
           <p className="text-white text-[40px] mt-10 font-semibold">
             The MOVIE-APP Advantage

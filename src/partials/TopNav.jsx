@@ -1,27 +1,40 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "../Utils/Axios";
-import noimage from "../assets/noimage.jpg";
+import { imageUrl } from "../Utils/imageUrl";
+import MobileMenu from "./MobileMenu";
 
 function TopNav() {
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState(null);
 
-  const GetSearches = async () => {
-    try {
-      const { data } = await axios.get(`/search/multi?query=${query}`);
-      setSearch(data.results);
-    } catch (error) {
-      console.log("Error fetching searches: ", error);
-    }
-  };
-
   useEffect(() => {
-    if (query.length > 0) {
-      GetSearches();
-    } else {
+    const text = query.trim();
+    if (!text) {
       setSearch(null);
+      return;
     }
+
+    // Wait until typing pauses, and cancel any search that is out of date.
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const { data } = await axios.get("/search/multi", {
+          params: { query: text },
+          signal: controller.signal,
+        });
+        setSearch(data.results);
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error("Error fetching searches: ", error);
+        }
+      }
+    }, 400);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   return (
@@ -39,10 +52,10 @@ function TopNav() {
       {query.length > 0 && (
         <i
           onClick={() => setQuery("")}
-          className="absolute text-3xl text-zinc-400 ri-close-line right-0"
+          className="absolute text-3xl text-zinc-400 ri-close-line right-12 lg:right-0"
         ></i>
       )}
-       <i className="text-3xl text-zinc-400 ri-menu-line lg:hidden"></i>
+      <MobileMenu />
 
       {search && (
         <div className="w-[80%] max-h-[50vh] bg-zinc-200 absolute top-[100%] left-[5%] overflow-auto">
@@ -55,11 +68,9 @@ function TopNav() {
               <img
                 className="w-[10vh] h-[10vh] object-cover rounded-md mr-5 shadow-large"
                 src={
-                  item.backdrop_path || item.profile_path
-                    ? `https://image.tmdb.org/t/p/original/${
-                        item.backdrop_path || item.profile_path
-                      }`
-                    : noimage
+                  item.backdrop_path
+                    ? imageUrl(item.backdrop_path, "w300")
+                    : imageUrl(item.poster_path || item.profile_path, "w185")
                 }
                 alt=""
               />
